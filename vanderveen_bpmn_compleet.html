@@ -1,0 +1,857 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+#app{background:#f0f0ee;min-height:500px;}
+#view-landscape{padding:16px;}
+.ls-title-bar{background:#1A3D1F;color:#D8F0C2;text-align:center;font-size:13px;font-weight:500;padding:7px;margin-bottom:12px;border-radius:2px;}
+.ls-section{background:#fff;border:1px solid #bbb;border-radius:2px;margin-bottom:10px;padding:10px 14px 14px;}
+.ls-section-title{font-size:12px;font-weight:600;text-align:center;color:#222;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid #ddd;}
+.ls-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+.proc-shape{display:flex;flex-direction:column;align-items:center;cursor:pointer;gap:6px;flex:1;min-width:100px;max-width:160px;}
+.proc-shape:hover svg polygon{opacity:.82;}
+.chevron-wrap{width:100%;height:52px;}
+.chevron-wrap svg{width:100%;height:52px;}
+.proc-label{font-size:11px;text-align:center;color:#222;line-height:1.3;max-width:120px;}
+#view-bpmn{display:none;}
+.bpmn-topbar{background:#2d2d2d;display:flex;align-items:center;gap:10px;padding:7px 12px;flex-wrap:wrap;}
+.bpmn-back{background:#3B6D11;color:#fff;border:none;padding:4px 12px;border-radius:2px;font-size:11px;cursor:pointer;font-family:var(--font-sans);}
+.bpmn-back:hover{background:#27500A;}
+.bpmn-name{font-size:12px;font-weight:500;color:#D8F0C2;}
+.bpmn-legend{display:flex;align-items:center;gap:12px;margin-left:auto;}
+.bpmn-legend span{font-size:10px;color:#ccc;}
+.bpmn-canvas{background:#f8f8f6;overflow-x:auto;padding:20px;}
+</style>
+
+<div id="app">
+<div id="view-landscape">
+  <div class="ls-title-bar">Process Landscape — Vanderveen Techniek B.V.</div>
+
+  <div class="ls-section">
+    <div class="ls-section-title">Management Processes</div>
+    <div class="ls-row">
+      <div class="proc-shape" onclick="openBpmn('strategie')"><div class="chevron-wrap"><svg viewBox="0 0 120 52"><polygon points="0,0 100,0 120,26 100,52 0,52 20,26" fill="#4a9d6f" stroke="#2d7a4f" stroke-width="1"/></svg></div><div class="proc-label">Strategie &amp; groei</div></div>
+      <div class="proc-shape" onclick="openBpmn('kwaliteit')"><div class="chevron-wrap"><svg viewBox="0 0 120 52"><polygon points="0,0 100,0 120,26 100,52 0,52 20,26" fill="#4a9d6f" stroke="#2d7a4f" stroke-width="1"/></svg></div><div class="proc-label">Kwaliteitsbeheer</div></div>
+      <div class="proc-shape" onclick="openBpmn('finance')"><div class="chevron-wrap"><svg viewBox="0 0 120 52"><polygon points="0,0 100,0 120,26 100,52 0,52 20,26" fill="#4a9d6f" stroke="#2d7a4f" stroke-width="1"/></svg></div><div class="proc-label">Financieel management</div></div>
+      <div class="proc-shape" onclick="openBpmn('duurzaamheid')"><div class="chevron-wrap"><svg viewBox="0 0 120 52"><polygon points="0,0 100,0 120,26 100,52 0,52 20,26" fill="#4a9d6f" stroke="#2d7a4f" stroke-width="1"/></svg></div><div class="proc-label">Duurzaamheid &amp; MVO</div></div>
+    </div>
+  </div>
+
+  <div class="ls-section">
+    <div class="ls-section-title">Core Processes</div>
+    <div class="ls-row">
+      <div class="proc-shape" onclick="openBpmn('marketing')"><div class="chevron-wrap"><svg viewBox="0 0 120 52"><polygon points="0,0 100,0 120,26 100,52 0,52 20,26" fill="#2a7d4f" stroke="#1A3D1F" stroke-width="1"/></svg></div><div class="proc-label">Marketing &amp; acquisitie</div></div>
+      <div class="proc-shape" onclick="openBpmn('verkoop')"><div class="chevron-wrap"><svg viewBox="0 0 120 52"><polygon points="0,0 100,0 120,26 100,52 0,52 20,26" fill="#2a7d4f" stroke="#1A3D1F" stroke-width="1"/></svg></div><div class="proc-label">Verkoop &amp; offreren</div></div>
+      <div class="proc-shape" onclick="openBpmn('engineering')"><div class="chevron-wrap"><svg viewBox="0 0 120 52"><polygon points="0,0 100,0 120,26 100,52 0,52 20,26" fill="#2a7d4f" stroke="#1A3D1F" stroke-width="1"/></svg></div><div class="proc-label">Engineering &amp; ontwerp</div></div>
+      <div class="proc-shape" onclick="openBpmn('inkoop')"><div class="chevron-wrap"><svg viewBox="0 0 120 52"><polygon points="0,0 100,0 120,26 100,52 0,52 20,26" fill="#2a7d4f" stroke="#1A3D1F" stroke-width="1"/></svg></div><div class="proc-label">Inkoop &amp; logistiek</div></div>
+      <div class="proc-shape" onclick="openBpmn('installatie')"><div class="chevron-wrap"><svg viewBox="0 0 120 52"><polygon points="0,0 100,0 120,26 100,52 0,52 20,26" fill="#2a7d4f" stroke="#1A3D1F" stroke-width="1"/></svg></div><div class="proc-label">Installatie &amp; uitvoering</div></div>
+      <div class="proc-shape" onclick="openBpmn('service')"><div class="chevron-wrap"><svg viewBox="0 0 120 52"><polygon points="0,0 100,0 120,26 100,52 0,52 20,26" fill="#2a7d4f" stroke="#1A3D1F" stroke-width="1"/></svg></div><div class="proc-label">Service &amp; onderhoud</div></div>
+    </div>
+  </div>
+
+  <div class="ls-section">
+    <div class="ls-section-title">Support Processes</div>
+    <div class="ls-row">
+      <div class="proc-shape" onclick="openBpmn('hr')"><div class="chevron-wrap"><svg viewBox="0 0 120 52"><polygon points="0,0 100,0 120,26 100,52 0,52 20,26" fill="#7db87d" stroke="#4a9d4a" stroke-width="1"/></svg></div><div class="proc-label">HR &amp; personeelsbeheer</div></div>
+      <div class="proc-shape" onclick="openBpmn('financieel')"><div class="chevron-wrap"><svg viewBox="0 0 120 52"><polygon points="0,0 100,0 120,26 100,52 0,52 20,26" fill="#7db87d" stroke="#4a9d4a" stroke-width="1"/></svg></div><div class="proc-label">Financiële administratie</div></div>
+      <div class="proc-shape" onclick="openBpmn('ict')"><div class="chevron-wrap"><svg viewBox="0 0 120 52"><polygon points="0,0 100,0 120,26 100,52 0,52 20,26" fill="#7db87d" stroke="#4a9d4a" stroke-width="1"/></svg></div><div class="proc-label">ICT &amp; systemen</div></div>
+      <div class="proc-shape" onclick="openBpmn('planning')"><div class="chevron-wrap"><svg viewBox="0 0 120 52"><polygon points="0,0 100,0 120,26 100,52 0,52 20,26" fill="#7db87d" stroke="#4a9d4a" stroke-width="1"/></svg></div><div class="proc-label">Planning &amp; roosters</div></div>
+      <div class="proc-shape" onclick="openBpmn('compliance')"><div class="chevron-wrap"><svg viewBox="0 0 120 52"><polygon points="0,0 100,0 120,26 100,52 0,52 20,26" fill="#7db87d" stroke="#4a9d4a" stroke-width="1"/></svg></div><div class="proc-label">Veiligheid &amp; compliance</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="view-bpmn">
+  <div class="bpmn-topbar">
+    <button class="bpmn-back" onclick="goBack()">← Landscape</button>
+    <span class="bpmn-name" id="bpmn-title"></span>
+    <div class="bpmn-legend">
+      <span>✋ Handmatig</span>
+      <span>👤 Mens in systeem</span>
+      <span>⚙ Systeem</span>
+    </div>
+  </div>
+  <div class="bpmn-canvas" id="bpmn-canvas"></div>
+</div>
+</div>
+
+<script>
+var TW=130, TH=58, GAP=32, GR=18;
+
+function bDefs(){return '<defs><marker id="ah" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#555"/></marker></defs>';}
+function bSE(cx,cy,l1,l2){return '<circle cx="'+cx+'" cy="'+cy+'" r="14" fill="#fff" stroke="#1A3D1F" stroke-width="2"/><text x="'+cx+'" y="'+(cy+22)+'" text-anchor="middle" font-size="8" fill="#333" font-family="sans-serif">'+l1+'</text>'+(l2?'<text x="'+cx+'" y="'+(cy+31)+'" text-anchor="middle" font-size="8" fill="#333" font-family="sans-serif">'+l2+'</text>':'');}
+function bEE(cx,cy,l1,l2){return '<circle cx="'+cx+'" cy="'+cy+'" r="14" fill="#fff" stroke="#1A3D1F" stroke-width="4"/><text x="'+cx+'" y="'+(cy+22)+'" text-anchor="middle" font-size="8" fill="#333" font-family="sans-serif">'+l1+'</text>'+(l2?'<text x="'+cx+'" y="'+(cy+31)+'" text-anchor="middle" font-size="8" fill="#333" font-family="sans-serif">'+l2+'</text>':'');}
+function bTask(tx,ty,lines,role,type){
+  var cx=tx+TW/2,lh=11,textY=ty+TH/2-(lines.length-1)*lh/2;
+  var icons={M:'✋',U:'👤',S:'⚙'};
+  var ts=lines.map(function(l,i){return '<tspan x="'+cx+'" dy="'+(i===0?0:lh)+'">'+l+'</tspan>';}).join('');
+  return '<rect x="'+tx+'" y="'+ty+'" width="'+TW+'" height="'+TH+'" rx="4" fill="#c8e6c9" stroke="#2d7a4f" stroke-width="1"/>'
+    +'<text x="'+(tx+5)+'" y="'+(ty+11)+'" font-size="9" font-family="sans-serif">'+(icons[type]||'')+'</text>'
+    +'<text x="'+cx+'" y="'+textY+'" text-anchor="middle" font-size="9" fill="#1A3D1F" font-family="sans-serif" font-weight="500">'+ts+'</text>'
+    +'<text x="'+cx+'" y="'+(ty+TH+11)+'" text-anchor="middle" font-size="8" fill="#555" font-family="sans-serif">⬡ '+role+'</text>';
+}
+function bXGW(gx,gy,l1,l2){return '<polygon points="'+gx+','+(gy-GR)+' '+(gx+GR)+','+gy+' '+gx+','+(gy+GR)+' '+(gx-GR)+','+gy+'" fill="#fff9c4" stroke="#f9a825" stroke-width="1.5"/><text x="'+gx+'" y="'+(gy+GR+11)+'" text-anchor="middle" font-size="8" fill="#666" font-family="sans-serif">'+l1+'</text>'+(l2?'<text x="'+gx+'" y="'+(gy+GR+20)+'" text-anchor="middle" font-size="8" fill="#666" font-family="sans-serif">'+l2+'</text>':'');}
+function bPGW(gx,gy){return '<polygon points="'+gx+','+(gy-GR)+' '+(gx+GR)+','+gy+' '+gx+','+(gy+GR)+' '+(gx-GR)+','+gy+'" fill="#e8f5e9" stroke="#2d7a4f" stroke-width="1.5"/><line x1="'+gx+'" y1="'+(gy-9)+'" x2="'+gx+'" y2="'+(gy+9)+'" stroke="#2d7a4f" stroke-width="2"/><line x1="'+(gx-9)+'" y1="'+gy+'" x2="'+(gx+9)+'" y2="'+gy+'" stroke="#2d7a4f" stroke-width="2"/>';}
+function bAH(x1,y,x2,lbl){return '<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="#555" stroke-width="1" marker-end="url(#ah)"/>'+(lbl?'<text x="'+((x1+x2)/2)+'" y="'+(y-4)+'" text-anchor="middle" font-size="8" fill="#555" font-family="sans-serif">'+lbl+'</text>':'');}
+function bAV(x,y1,y2,lbl){return '<line x1="'+x+'" y1="'+y1+'" x2="'+x+'" y2="'+y2+'" stroke="#555" stroke-width="1" marker-end="url(#ah)"/>'+(lbl?'<text x="'+(x+5)+'" y="'+((y1+y2)/2+4)+'" font-size="8" fill="#555" font-family="sans-serif">'+lbl+'</text>':'');}
+// L-shape HV: right to x2, then vertical to y2
+function bL(x1,y1,x2,y2,arrow){var d='M '+x1+' '+y1+' L '+x2+' '+y1+' L '+x2+' '+y2;return '<path d="'+d+'" fill="none" stroke="#555" stroke-width="1"'+(arrow?' marker-end="url(#ah)"':'')+'/>';}
+function bPool(w,h,title){return '<rect x="0" y="0" width="'+w+'" height="'+h+'" fill="none" stroke="#2d7a4f" stroke-width="1.5" rx="2"/><rect x="0" y="0" width="26" height="'+h+'" fill="#1A3D1F" rx="2"/><text transform="translate(13,'+(h/2)+') rotate(-90)" text-anchor="middle" font-size="11" font-weight="600" fill="#D8F0C2" font-family="sans-serif">'+title+'</text>';}
+function bSVG(w,h,c){return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg">'+bDefs()+c+'</svg>';}
+
+// Helper: build a simple single-row process (most support/mgmt processes)
+// tasks = [{lines,role,type}], gateways = [{after_task_idx, l1, l2, yes_continues, no_tasks:[{lines,role,type}]}]
+// Returns SVG string
+function singleRow(title, tasks, gw) {
+  // gw = {afterIdx, l1, l2, noTasks}  — one optional gateway
+  var yA=55, yB=195;
+  var cA=yA+TH/2, cB=yB+TH/2;
+  var hasGW = gw !== null;
+  var H = hasGW && gw.noTasks.length ? yB+TH+60 : yA+TH+60;
+
+  var seCx=50;
+  var xs=[]; // left edges of tasks
+  var cur = seCx+14+GAP;
+  for(var i=0;i<tasks.length;i++){
+    if(hasGW && i===gw.afterIdx+1) cur += GR*2+GAP; // skip gateway width
+    xs.push(cur);
+    cur += TW+GAP;
+  }
+  // gateway x centre = after task[afterIdx] right + GAP + GR
+  var gwX = hasGW ? xs[gw.afterIdx]+TW+GAP+GR : 0;
+  // EE
+  var eeCx = (hasGW ? xs[tasks.length-1]+TW : xs[tasks.length-1]+TW) + GAP + 14;
+  var W = eeCx+50;
+
+  // row B tasks for gateway no-path: start at gwX, go right
+  var bxs=[];
+  if(hasGW && gw.noTasks.length){
+    var bc = gwX; // start at gateway x
+    for(var j=0;j<gw.noTasks.length;j++){
+      bxs.push(bc);
+      bc += TW+GAP;
+    }
+    // EE must accommodate row B too
+    var bEnd = bxs[bxs.length-1]+TW+GAP+14;
+    if(bEnd > eeCx) { eeCx = bEnd; W = eeCx+50; }
+  }
+
+  var o='';
+  o+=bPool(W,H,title);
+  o+=bSE(seCx,cA,'Start','');
+
+  var prevRight=seCx+14;
+  for(var i=0;i<tasks.length;i++){
+    var tx=xs[i];
+    if(hasGW && i===gw.afterIdx+1){
+      // draw gateway before this task
+      o+=bAH(prevRight,cA,gwX-GR,'');
+      o+=bXGW(gwX,cA,gw.l1,gw.l2);
+      o+=bAH(gwX+GR,cA,tx,'Ja');
+      prevRight=tx+TW;
+    } else {
+      o+=bAH(prevRight,cA,tx,'');
+      prevRight=tx+TW;
+    }
+    o+=bTask(tx,yA,tasks[i].lines,tasks[i].role,tasks[i].type);
+  }
+  // if gateway is after last task
+  if(hasGW && gw.afterIdx===tasks.length-1){
+    o+=bAH(prevRight,cA,gwX-GR,'');
+    o+=bXGW(gwX,cA,gw.l1,gw.l2);
+    o+=bAH(gwX+GR,cA,eeCx-14,'Ja');
+    prevRight=eeCx-14;
+  } else {
+    o+=bAH(prevRight,cA,eeCx-14,'');
+  }
+  o+=bEE(eeCx,cA,'Einde','');
+
+  // Row B no-path
+  if(hasGW && gw.noTasks.length){
+    o+=bAV(gwX,cA+GR,cB,'Nee');
+    o+=bAH(gwX,cB,bxs[0],'');
+    for(var j=0;j<gw.noTasks.length;j++){
+      o+=bTask(bxs[j],yB,gw.noTasks[j].lines,gw.noTasks[j].role,gw.noTasks[j].type);
+      if(j<gw.noTasks.length-1) o+=bAH(bxs[j]+TW,cB,bxs[j+1],'');
+    }
+    o+=bL(bxs[bxs.length-1]+TW,cB,eeCx,cA+14,true);
+  }
+
+  return bSVG(W,H,o);
+}
+
+// ── MANAGEMENT PROCESSES ─────────────────────────────────────────────
+
+function mkStrategie(){
+  var yA=55,yB=195;
+  var cA=yA+TH/2,cB=yB+TH/2,H=yB+TH+60;
+  var seCx=50;
+  var t1x=seCx+14+GAP,t2x=t1x+TW+GAP,t3x=t2x+TW+GAP;
+  var gw1=t3x+TW+GAP+GR;
+  var t4x=gw1+GR+GAP,t5x=t4x+TW+GAP,t6x=t5x+TW+GAP;
+  var eeCx=t6x+TW+GAP+14,W=eeCx+50;
+  // row B: no-path from gw1 → two tasks → connects to eeCx
+  var b1x=gw1, b2x=b1x+TW+GAP;
+  var o='';
+  o+=bPool(W,H,'Strategie & groei');
+  o+=bSE(seCx,cA,'Start','');
+  o+=bAH(seCx+14,cA,t1x,'');
+  o+=bTask(t1x,yA,['Omgeving','analyseren'],'Directie','M');
+  o+=bAH(t1x+TW,cA,t2x,'');
+  o+=bTask(t2x,yA,['KPI-doelen','vaststellen'],'Directie','M');
+  o+=bAH(t2x+TW,cA,t3x,'');
+  o+=bTask(t3x,yA,['Jaarplan','opstellen'],'Directie','U');
+  o+=bAH(t3x+TW,cA,gw1-GR,'');
+  o+=bXGW(gw1,cA,'MT','akkoord?');
+  o+=bAH(gw1+GR,cA,t4x,'Ja');
+  o+=bTask(t4x,yA,['Budget','alloceren'],'Directie','U');
+  o+=bAH(t4x+TW,cA,t5x,'');
+  o+=bTask(t5x,yA,['Plan','communiceren'],'Directie','M');
+  o+=bAH(t5x+TW,cA,t6x,'');
+  o+=bTask(t6x,yA,['Voortgang','bewaken'],'Directie','U');
+  o+=bAH(t6x+TW,cA,eeCx-14,'');
+  o+=bEE(eeCx,cA,'Strategie','vastgesteld');
+  // row B
+  o+=bAV(gw1,cA+GR,cB,'Nee');
+  o+=bAH(gw1,cB,b1x,'');
+  o+=bTask(b1x,yB,['Bezwaren','bespreken'],'Directie','M');
+  o+=bAH(b1x+TW,cB,b2x,'');
+  o+=bTask(b2x,yB,['Plan','bijstellen'],'Directie','U');
+  o+=bL(b2x+TW,cB,eeCx,cA+14,true);
+  return bSVG(W,H,o);
+}
+
+function mkKwaliteit(){
+  var yA=55,yB=195;
+  var cA=yA+TH/2,cB=yB+TH/2,H=yB+TH+60;
+  var seCx=50;
+  var t1x=seCx+14+GAP,t2x=t1x+TW+GAP,t3x=t2x+TW+GAP,t4x=t3x+TW+GAP;
+  var gw1=t4x+TW+GAP+GR;
+  var t5x=gw1+GR+GAP,t6x=t5x+TW+GAP;
+  var eeCx=t6x+TW+GAP+14,W=eeCx+50;
+  var b1x=gw1,b2x=b1x+TW+GAP;
+  var o='';
+  o+=bPool(W,H,'Kwaliteitsbeheer');
+  o+=bSE(seCx,cA,'Signaal','ontvangen');
+  o+=bAH(seCx+14,cA,t1x,'');
+  o+=bTask(t1x,yA,['Klacht /','afwijking\nregistreren'],'Backoffice','U');
+  o+=bAH(t1x+TW,cA,t2x,'');
+  o+=bTask(t2x,yA,['Oorzaak','analyseren'],'Kwaliteit','M');
+  o+=bAH(t2x+TW,cA,t3x,'');
+  o+=bTask(t3x,yA,['Verbeter-','actie bepalen'],'Kwaliteit','M');
+  o+=bAH(t3x+TW,cA,t4x,'');
+  o+=bTask(t4x,yA,['Actie','uitvoeren'],'Verantw.','M');
+  o+=bAH(t4x+TW,cA,gw1-GR,'');
+  o+=bXGW(gw1,cA,'Effectief?','');
+  o+=bAH(gw1+GR,cA,t5x,'Ja');
+  o+=bTask(t5x,yA,['Resultaat','vastleggen'],'Kwaliteit','U');
+  o+=bAH(t5x+TW,cA,t6x,'');
+  o+=bTask(t6x,yA,['Management','rapporteren'],'Kwaliteit','U');
+  o+=bAH(t6x+TW,cA,eeCx-14,'');
+  o+=bEE(eeCx,cA,'Kwaliteits-','cyclus klaar');
+  o+=bAV(gw1,cA+GR,cB,'Nee');
+  o+=bAH(gw1,cB,b1x,'');
+  o+=bTask(b1x,yB,['Actie','herzien'],'Kwaliteit','M');
+  o+=bAH(b1x+TW,cB,b2x,'');
+  o+=bTask(b2x,yB,['Aanvullende','maatregel'],'Verantw.','M');
+  o+=bL(b2x+TW,cB,eeCx,cA+14,true);
+  return bSVG(W,H,o);
+}
+
+function mkFinance(){
+  var yA=55,yB=195;
+  var cA=yA+TH/2,cB=yB+TH/2,H=yB+TH+60;
+  var seCx=50;
+  var t1x=seCx+14+GAP,t2x=t1x+TW+GAP,t3x=t2x+TW+GAP;
+  // parallel split: t4 en t4b tegelijk
+  var pgsCx=t3x+TW+GAP+GR;
+  var t4x=pgsCx+GR+GAP,t4bx=t4x;
+  var pgjCx=t4x+TW+GAP+GR;
+  var t5x=pgjCx+GR+GAP,t6x=t5x+TW+GAP;
+  var eeCx=t6x+TW+GAP+14,W=eeCx+50;
+  var H2=yB+TH+60;
+  var o='';
+  o+=bPool(W,H2,'Financieel management');
+  o+=bSE(seCx,cA,'Maand','afsluiting');
+  o+=bAH(seCx+14,cA,t1x,'');
+  o+=bTask(t1x,yA,['Data','ophalen\nuit Exact'],'Controller','S');
+  o+=bAH(t1x+TW,cA,t2x,'');
+  o+=bTask(t2x,yA,['P&L','opstellen'],'Controller','U');
+  o+=bAH(t2x+TW,cA,t3x,'');
+  o+=bTask(t3x,yA,['Budget vs','realisatie\nvergelijken'],'Controller','U');
+  o+=bAH(t3x+TW,cA,pgsCx-GR,'');
+  o+=bPGW(pgsCx,cA);
+  // row A: cashflow
+  o+=bAH(pgsCx+GR,cA,t4x,'');
+  o+=bTask(t4x,yA,['Cashflow','prognose\nmaken'],'Controller','U');
+  o+=bAH(t4x+TW,cA,pgjCx-GR,'');
+  // row B: debiteurenbeheer
+  o+=bAV(pgsCx,cA+GR,cB,'');
+  o+=bAH(pgsCx,cB,t4bx,'');
+  o+=bTask(t4bx,yB,['Debiteuren','bewaken'],'Controller','U');
+  o+=bAH(t4bx+TW,cB,pgjCx,'');
+  o+=bPGW(pgjCx,cA);
+  o+=bAV(pgjCx,cB,cA+GR,'');
+  o+=bAH(pgjCx+GR,cA,t5x,'');
+  o+=bTask(t5x,yA,['Rapportage','voor directie\nopstellen'],'Controller','U');
+  o+=bAH(t5x+TW,cA,t6x,'');
+  o+=bTask(t6x,yA,['MT-bespreking','houden'],'Directie','M');
+  o+=bAH(t6x+TW,cA,eeCx-14,'');
+  o+=bEE(eeCx,cA,'Financieel','gerapporteerd');
+  return bSVG(W,H2,o);
+}
+
+function mkDuurzaamheid(){
+  var yA=55,yB=195;
+  var cA=yA+TH/2,cB=yB+TH/2,H=yB+TH+60;
+  var seCx=50;
+  var t1x=seCx+14+GAP,t2x=t1x+TW+GAP,t3x=t2x+TW+GAP,t4x=t3x+TW+GAP;
+  var gw1=t4x+TW+GAP+GR;
+  var t5x=gw1+GR+GAP,t6x=t5x+TW+GAP;
+  var eeCx=t6x+TW+GAP+14,W=eeCx+50;
+  var b1x=gw1,b2x=b1x+TW+GAP;
+  var o='';
+  o+=bPool(W,H,'Duurzaamheid & MVO');
+  o+=bSE(seCx,cA,'Kwartaal','start');
+  o+=bAH(seCx+14,cA,t1x,'');
+  o+=bTask(t1x,yA,['CO₂-data','verzamelen'],'Controller','S');
+  o+=bAH(t1x+TW,cA,t2x,'');
+  o+=bTask(t2x,yA,['Wagenpark &','materiaal\nberekenen'],'Controller','U');
+  o+=bAH(t2x+TW,cA,t3x,'');
+  o+=bTask(t3x,yA,['ESG-rapportage','opstellen'],'Controller','U');
+  o+=bAH(t3x+TW,cA,t4x,'');
+  o+=bTask(t4x,yA,['Directie','accordeert'],'Directie','M');
+  o+=bAH(t4x+TW,cA,gw1-GR,'');
+  o+=bXGW(gw1,cA,'Klant','vereist?');
+  o+=bAH(gw1+GR,cA,t5x,'Ja');
+  o+=bTask(t5x,yA,['Rapport','sturen naar\nopdrachtgever'],'Backoffice','U');
+  o+=bAH(t5x+TW,cA,t6x,'');
+  o+=bTask(t6x,yA,['Verbeter-','doelen\nvaststellen'],'Directie','M');
+  o+=bAH(t6x+TW,cA,eeCx-14,'');
+  o+=bEE(eeCx,cA,'Rapportage','verstuurd');
+  o+=bAV(gw1,cA+GR,cB,'Nee');
+  o+=bAH(gw1,cB,b1x,'');
+  o+=bTask(b1x,yB,['Intern','archiveren'],'Backoffice','U');
+  o+=bAH(b1x+TW,cB,b2x,'');
+  o+=bTask(b2x,yB,['Verbeter-','doelen\nvaststellen'],'Directie','M');
+  o+=bL(b2x+TW,cB,eeCx,cA+14,true);
+  return bSVG(W,H,o);
+}
+
+// ── CORE PROCESSES (proven, unchanged logic) ─────────────────────────
+
+function mkMarketing(){
+  var yA=55,yB=195,yC=330;
+  var cA=yA+TH/2,cB=yB+TH/2,cC=yC+TH/2,H=yC+TH+60;
+  var seCx=50;
+  var t1x=seCx+14+GAP,t2x=t1x+TW+GAP,t3x=t2x+TW+GAP,t4x=t3x+TW+GAP;
+  var pgsCx=t4x+TW+GAP+GR,t5x=pgsCx+GR+GAP,t6x=t5x+TW+GAP;
+  var pgjCx=t6x+TW+GAP+GR,eeCx=pgjCx+GR+GAP+14,W=eeCx+50;
+  var tRx=pgjCx-TW/2;
+  var o='';
+  o+=bPool(W,H,'Marketing & acquisitie');
+  o+=bSE(seCx,cA,'Start','');
+  o+=bAH(seCx+14,cA,t1x,'');
+  o+=bTask(t1x,yA,['Doelgroep &','ICP bepalen'],'Marketing','M');
+  o+=bAH(t1x+TW,cA,t2x,'');
+  o+=bTask(t2x,yA,['Campagne','opzetten'],'Marketing','U');
+  o+=bAH(t2x+TW,cA,t3x,'');
+  o+=bTask(t3x,yA,['Netwerk &','events benaderen'],'Marketing','M');
+  o+=bAH(t3x+TW,cA,t4x,'');
+  o+=bTask(t4x,yA,['Lead','vastleggen'],'Verkoop','U');
+  o+=bAH(t4x+TW,cA,pgsCx-GR,'');
+  o+=bPGW(pgsCx,cA);
+  o+=bAH(pgsCx+GR,cA,t5x,'');
+  o+=bTask(t5x,yA,['Lead','kwalificeren'],'Verkoop','M');
+  o+=bAH(t5x+TW,cA,t6x,'');
+  o+=bTask(t6x,yA,['Prospect','uitnodigen'],'Verkoop','M');
+  o+=bAH(t6x+TW,cA,pgjCx-GR,'');
+  o+=bAV(pgsCx,cA+GR,cB,'');
+  o+=bAH(pgsCx,cB,t5x,'');
+  o+=bTask(t5x,yB,['CRM','bijwerken'],'Verkoop','U');
+  o+=bAH(t5x+TW,cB,t6x,'');
+  o+=bTask(t6x,yB,['Follow-up','inplannen'],'Verkoop','U');
+  o+=bAH(t6x+TW,cB,pgjCx,'');
+  o+=bPGW(pgjCx,cA);
+  o+=bAV(pgjCx,cB,cA+GR,'');
+  o+=bAH(pgjCx+GR,cA,eeCx-14,'');
+  o+=bEE(eeCx,cA,'Lead naar','verkoop');
+  o+=bAV(pgjCx,cA+GR,cC,'Nee');
+  o+=bTask(tRx,yC,['Lead','archiveren'],'Marketing','U');
+  o+=bL(tRx+TW,cC,eeCx,cA+14,true);
+  return bSVG(W,H,o);
+}
+
+function mkVerkoop(){
+  var yA=50,yB=195,yC=340;
+  var cA=yA+TH/2,cB=yB+TH/2,cC=yC+TH/2,H=yC+TH+70;
+  var seCx=50;
+  var t1x=seCx+14+GAP,t2x=t1x+TW+GAP,t3x=t2x+TW+GAP;
+  var gw1=t3x+TW+GAP+GR;
+  var t4x=gw1+GR+GAP,t5x=t4x+TW+GAP,t6x=t5x+TW+GAP;
+  var gw2=t6x+TW+GAP+GR;
+  var t7x=gw2+GR+GAP;
+  var b1x=t4x,b2x=t5x,b3x=t6x;
+  var c1x=t7x,c2x=t7x+TW+GAP;
+  var eeCx=c2x+TW+GAP+14,W=eeCx+50;
+  var o='';
+  o+=bPool(W,H,'Verkoop & offreren');
+  o+=bSE(seCx,cA,'Aanvraag','ontvangen');
+  o+=bAH(seCx+14,cA,t1x,'');
+  o+=bTask(t1x,yA,['Klantbehoefte','inventariseren'],'Verkoop','M');
+  o+=bAH(t1x+TW,cA,t2x,'');
+  o+=bTask(t2x,yA,['Haalbaarheid','beoordelen'],'Engineer','M');
+  o+=bAH(t2x+TW,cA,t3x,'');
+  o+=bTask(t3x,yA,['Budget &','levertijd afstemmen'],'Verkoop','M');
+  o+=bAH(t3x+TW,cA,gw1-GR,'');
+  o+=bXGW(gw1,cA,'Haalbaar?','');
+  o+=bAH(gw1+GR,cA,t4x,'Ja');
+  o+=bTask(t4x,yA,['Calculatie','opstellen'],'Verkoop','U');
+  o+=bAH(t4x+TW,cA,t5x,'');
+  o+=bTask(t5x,yA,['Offerte','opmaken'],'Verkoop','U');
+  o+=bAH(t5x+TW,cA,t6x,'');
+  o+=bTask(t6x,yA,['Offerte','presenteren'],'Verkoop','M');
+  o+=bAH(t6x+TW,cA,gw2-GR,'');
+  o+=bXGW(gw2,cA,'Klant','akkoord?');
+  o+=bAH(gw2+GR,cA,t7x,'Ja');
+  o+=bTask(t7x,yA,['Opdracht','bevestigen'],'Verkoop','U');
+  o+=bAH(t7x+TW,cA,eeCx-14,'');
+  o+=bEE(eeCx,cA,'Opdracht','getekend');
+  o+=bAV(gw1,cA+GR,cB,'Nee');
+  o+=bAH(gw1,cB,b1x,'');
+  o+=bTask(b1x,yB,['Klant informeren','over afwijzing'],'Verkoop','M');
+  o+=bAH(b1x+TW,cB,b2x,'');
+  o+=bTask(b2x,yB,['Alternatief','onderzoeken'],'Engineer','M');
+  o+=bAH(b2x+TW,cB,b3x,'');
+  o+=bTask(b3x,yB,['Aangepaste','offerte maken'],'Verkoop','U');
+  o+=bL(b3x+TW,cB,gw2,cA+GR,false);
+  o+=bAV(gw2,cB,cA+GR,'');
+  o+=bAV(gw2,cA+GR,cC,'Nee');
+  o+=bAH(gw2,cC,c1x,'');
+  o+=bTask(c1x,yC,['Prijs-','onderhandeling'],'Verkoop','M');
+  o+=bAH(c1x+TW,cC,c2x,'');
+  o+=bTask(c2x,yC,['Definitieve','opdracht bevestigen'],'Verkoop','U');
+  o+=bL(c2x+TW,cC,eeCx,cA+14,true);
+  return bSVG(W,H,o);
+}
+
+function mkEngineering(){
+  var yA=55,yB=195,yC=330;
+  var cA=yA+TH/2,cB=yB+TH/2,cC=yC+TH/2,H=yC+TH+60;
+  var seCx=50,t1x=seCx+14+GAP,t2x=t1x+TW+GAP;
+  var pgsCx=t2x+TW+GAP+GR,t3x=pgsCx+GR+GAP,t4x=t3x+TW+GAP;
+  var pgjCx=t4x+TW+GAP+GR,t5x=pgjCx+GR+GAP,t6x=t5x+TW+GAP;
+  var gwCx=t6x+TW+GAP+GR,eeCx=gwCx+GR+GAP+14,W=eeCx+50;
+  var o='';
+  o+=bPool(W,H,'Engineering & ontwerp');
+  o+=bSE(seCx,cA,'Opdracht','ontvangen');
+  o+=bAH(seCx+14,cA,t1x,'');
+  o+=bTask(t1x,yA,['Scope &','planning vastleggen'],'Projectleider','U');
+  o+=bAH(t1x+TW,cA,t2x,'');
+  o+=bTask(t2x,yA,['Klantwensen &','normen inventar.'],'Projectleider','M');
+  o+=bAH(t2x+TW,cA,pgsCx-GR,'');
+  o+=bPGW(pgsCx,cA);
+  o+=bAH(pgsCx+GR,cA,t3x,'');
+  o+=bTask(t3x,yA,['Technisch','ontwerp uitwerken'],'Engineer','M');
+  o+=bAH(t3x+TW,cA,t4x,'');
+  o+=bTask(t4x,yA,['Berekeningen','controleren'],'Engineer','M');
+  o+=bAH(t4x+TW,cA,pgjCx-GR,'');
+  o+=bAV(pgsCx,cA+GR,cB,'');
+  o+=bAH(pgsCx,cB,t3x,'');
+  o+=bTask(t3x,yB,['AutoCAD','tekeningen maken'],'Tekenaar','U');
+  o+=bAH(t3x+TW,cB,t4x,'');
+  o+=bTask(t4x,yB,['Versie­beheer','bijhouden'],'Tekenaar','U');
+  o+=bAH(t4x+TW,cB,pgjCx,'');
+  o+=bPGW(pgjCx,cA);
+  o+=bAV(pgjCx,cB,cA+GR,'');
+  o+=bAH(pgjCx+GR,cA,t5x,'');
+  o+=bTask(t5x,yA,['Materiaallijst','opstellen'],'Engineer','U');
+  o+=bAH(t5x+TW,cA,t6x,'');
+  o+=bTask(t6x,yA,['Intern review','uitvoeren'],'Projectleider','M');
+  o+=bAH(t6x+TW,cA,gwCx-GR,'');
+  o+=bXGW(gwCx,cA,'Goed-','gekeurd?');
+  o+=bAH(gwCx+GR,cA,eeCx-14,'Ja');
+  o+=bEE(eeCx,cA,'Ontwerp','gereed');
+  o+=bAV(gwCx,cA+GR,cC,'Nee');
+  o+=bTask(gwCx-TW/2,yC,['Opmerkingen','verwerken'],'Engineer','M');
+  o+=bL(gwCx+TW/2,cC,eeCx,cA+14,true);
+  return bSVG(W,H,o);
+}
+
+function mkInkoop(){
+  var yA=55,yB=195,yC=330;
+  var cA=yA+TH/2,cB=yB+TH/2,cC=yC+TH/2,H=yC+TH+60;
+  var seCx=50,t1x=seCx+14+GAP;
+  var gw1=t1x+TW+GAP+GR,t2x=gw1+GR+GAP;
+  var pgsCx=t2x+TW+GAP+GR,t3x=pgsCx+GR+GAP,t4x=t3x+TW+GAP;
+  var pgjCx=t4x+TW+GAP+GR,t5x=pgjCx+GR+GAP;
+  var gw2=t5x+TW+GAP+GR,t6x=gw2+GR+GAP;
+  var eeCx=t6x+TW+GAP+14,W=eeCx+50;
+  var o='';
+  o+=bPool(W,H,'Inkoop & logistiek');
+  o+=bSE(seCx,cA,'Materiaallijst','ontvangen');
+  o+=bAH(seCx+14,cA,t1x,'');
+  o+=bTask(t1x,yA,['Behoefte beoordelen','& prioriteren'],'Projectleider','M');
+  o+=bAH(t1x+TW,cA,gw1-GR,'');
+  o+=bXGW(gw1,cA,'Spoed?','');
+  o+=bAH(gw1+GR,cA,t2x,'Nee');
+  o+=bTask(t2x,yA,['Offerte bij','3 leveranciers'],'Inkoop','U');
+  o+=bAH(t2x+TW,cA,pgsCx-GR,'');
+  o+=bAV(gw1,cA+GR,cB,'Ja');
+  o+=bAH(gw1,cB,t2x,'');
+  o+=bTask(t2x,yB,['Vaste leverancier','direct benaderen'],'Inkoop','M');
+  o+=bAH(t2x+TW,cB,pgsCx,'');
+  o+=bPGW(pgsCx,cA);
+  o+=bAV(pgsCx,cB,cA+GR,'');
+  o+=bAH(pgsCx+GR,cA,t3x,'');
+  o+=bTask(t3x,yA,['Bestelling','plaatsen'],'Inkoop','U');
+  o+=bAH(t3x+TW,cA,t4x,'');
+  o+=bTask(t4x,yA,['Levering','ontvangen & ctrlr.'],'Magazijn','M');
+  o+=bAH(t4x+TW,cA,pgjCx-GR,'');
+  o+=bAH(pgsCx,cB,t3x,'');
+  o+=bTask(t3x,yB,['Leverings-','bevestiging'],'Inkoop','S');
+  o+=bAH(t3x+TW,cB,t4x,'');
+  o+=bTask(t4x,yB,['Factuur','controleren'],'Inkoop','U');
+  o+=bAH(t4x+TW,cB,pgjCx,'');
+  o+=bPGW(pgjCx,cA);
+  o+=bAV(pgjCx,cB,cA+GR,'');
+  o+=bAH(pgjCx+GR,cA,t5x,'');
+  o+=bTask(t5x,yA,['Materiaal boeken','in magazijn'],'Magazijn','U');
+  o+=bAH(t5x+TW,cA,gw2-GR,'');
+  o+=bXGW(gw2,cA,'Correct?','');
+  o+=bAH(gw2+GR,cA,t6x,'Ja');
+  o+=bTask(t6x,yA,['Factuur','accorderen'],'Inkoop','U');
+  o+=bAH(t6x+TW,cA,eeCx-14,'');
+  o+=bEE(eeCx,cA,'Materiaal','beschikbaar');
+  o+=bAV(gw2,cA+GR,cC,'Nee');
+  o+=bTask(gw2-TW/2,yC,['Retour &','herbestellen'],'Inkoop','M');
+  o+=bL(gw2+TW/2,cC,eeCx,cA+14,true);
+  return bSVG(W,H,o);
+}
+
+function mkInstallatie(){
+  var yA=55,yB=195,yC=330;
+  var cA=yA+TH/2,cB=yB+TH/2,cC=yC+TH/2,H=yC+TH+60;
+  var seCx=50,t1x=seCx+14+GAP,t2x=t1x+TW+GAP,t3x=t2x+TW+GAP;
+  var pgsCx=t3x+TW+GAP+GR,t4x=pgsCx+GR+GAP,t5x=t4x+TW+GAP;
+  var pgjCx=t5x+TW+GAP+GR,t6x=pgjCx+GR+GAP,t7x=t6x+TW+GAP;
+  var gwCx=t7x+TW+GAP+GR,t8x=gwCx+GR+GAP;
+  var eeCx=t8x+TW+GAP+14,W=eeCx+50;
+  var o='';
+  o+=bPool(W,H,'Installatie & uitvoering');
+  o+=bSE(seCx,cA,'Opdracht','ontvangen');
+  o+=bAH(seCx+14,cA,t1x,'');
+  o+=bTask(t1x,yA,['Monteurs &','materiaal inplannen'],'Projectleider','U');
+  o+=bAH(t1x+TW,cA,t2x,'');
+  o+=bTask(t2x,yA,['Werkorder &','briefing opstellen'],'Projectleider','U');
+  o+=bAH(t2x+TW,cA,t3x,'');
+  o+=bTask(t3x,yA,['Installatie','uitvoeren'],'Monteur','M');
+  o+=bAH(t3x+TW,cA,pgsCx-GR,'');
+  o+=bPGW(pgsCx,cA);
+  o+=bAH(pgsCx+GR,cA,t4x,'');
+  o+=bTask(t4x,yA,['Urenbriefje','invullen'],'Monteur','U');
+  o+=bAH(t4x+TW,cA,t5x,'');
+  o+=bTask(t5x,yA,['Afwijking','doorgeven aan PL'],'Monteur','M');
+  o+=bAH(t5x+TW,cA,pgjCx-GR,'');
+  o+=bAV(pgsCx,cA+GR,cB,'');
+  o+=bAH(pgsCx,cB,t4x,'');
+  o+=bTask(t4x,yB,['Materiaalverbruik','registreren'],'Monteur','U');
+  o+=bAH(t4x+TW,cB,t5x,'');
+  o+=bTask(t5x,yB,['Voortgang','rapporteren aan PL'],'Monteur','U');
+  o+=bAH(t5x+TW,cB,pgjCx,'');
+  o+=bPGW(pgjCx,cA);
+  o+=bAV(pgjCx,cB,cA+GR,'');
+  o+=bAH(pgjCx+GR,cA,t6x,'');
+  o+=bTask(t6x,yA,['Kwaliteits-','controle uitvoeren'],'Projectleider','M');
+  o+=bAH(t6x+TW,cA,t7x,'');
+  o+=bTask(t7x,yA,['Oplevering met','klant uitvoeren'],'Projectleider','M');
+  o+=bAH(t7x+TW,cA,gwCx-GR,'');
+  o+=bXGW(gwCx,cA,'Klant','akkoord?');
+  o+=bAH(gwCx+GR,cA,t8x,'Ja');
+  o+=bTask(t8x,yA,['Oplev.rapport &','factuur aanmaken'],'Backoffice','U');
+  o+=bAH(t8x+TW,cA,eeCx-14,'');
+  o+=bEE(eeCx,cA,'Project','afgerond');
+  o+=bAV(gwCx,cA+GR,cC,'Nee');
+  o+=bTask(gwCx-TW/2,yC,['Punchlist','opstellen & herst.'],'Monteur','M');
+  o+=bL(gwCx+TW/2,cC,eeCx,cA+14,true);
+  return bSVG(W,H,o);
+}
+
+function mkService(){
+  var yA=55,yB=195,yC=330;
+  var cA=yA+TH/2,cB=yB+TH/2,cC=yC+TH/2,H=yC+TH+60;
+  var seCx=50,t1x=seCx+14+GAP;
+  var gw1=t1x+TW+GAP+GR,t2x=gw1+GR+GAP,t3x=t2x+TW+GAP;
+  var pgsCx=t3x+TW+GAP+GR,t4x=pgsCx+GR+GAP,t5x=t4x+TW+GAP;
+  var pgjCx=t5x+TW+GAP+GR,t6x=pgjCx+GR+GAP;
+  var gw2=t6x+TW+GAP+GR,t7x=gw2+GR+GAP;
+  var eeCx=t7x+TW+GAP+14,W=eeCx+50;
+  var o='';
+  o+=bPool(W,H,'Service & onderhoud');
+  o+=bSE(seCx,cA,'Melding','ontvangen');
+  o+=bAH(seCx+14,cA,t1x,'');
+  o+=bTask(t1x,yA,['Melding registr.','& prioriteit'],'Backoffice','U');
+  o+=bAH(t1x+TW,cA,gw1-GR,'');
+  o+=bXGW(gw1,cA,'Contract','aanwezig?');
+  o+=bAH(gw1+GR,cA,t2x,'Ja');
+  o+=bTask(t2x,yA,['Monteur inplannen','& sturen'],'Backoffice','U');
+  o+=bAH(t2x+TW,cA,t3x,'');
+  o+=bTask(t3x,yA,['Diagnose op','locatie uitvoeren'],'Monteur','M');
+  o+=bAH(t3x+TW,cA,pgsCx-GR,'');
+  o+=bPGW(pgsCx,cA);
+  o+=bAH(pgsCx+GR,cA,t4x,'');
+  o+=bTask(t4x,yA,['Reparatie','uitvoeren'],'Monteur','M');
+  o+=bAH(t4x+TW,cA,t5x,'');
+  o+=bTask(t5x,yA,['Functietest','uitvoeren'],'Monteur','M');
+  o+=bAH(t5x+TW,cA,pgjCx-GR,'');
+  o+=bAV(pgsCx,cA+GR,cB,'');
+  o+=bAH(pgsCx,cB,t4x,'');
+  o+=bTask(t4x,yB,['Onderdelen','registreren'],'Monteur','U');
+  o+=bAH(t4x+TW,cB,t5x,'');
+  o+=bTask(t5x,yB,['Tijd & materiaal','boeken'],'Monteur','U');
+  o+=bAH(t5x+TW,cB,pgjCx,'');
+  o+=bPGW(pgjCx,cA);
+  o+=bAV(pgjCx,cB,cA+GR,'');
+  o+=bAH(pgjCx+GR,cA,t6x,'');
+  o+=bTask(t6x,yA,['Servicerapport','opmaken & sturen'],'Monteur','U');
+  o+=bAH(t6x+TW,cA,gw2-GR,'');
+  o+=bXGW(gw2,cA,'Opgelost?','');
+  o+=bAH(gw2+GR,cA,t7x,'Ja');
+  o+=bTask(t7x,yA,['Factuur','aanmaken'],'Backoffice','U');
+  o+=bAH(t7x+TW,cA,eeCx-14,'');
+  o+=bEE(eeCx,cA,'Service','afgerond');
+  // no contract: drop down, go right, connect into t3x bottom
+  o+=bAV(gw1,cA+GR,cC,'Nee');
+  o+=bTask(gw1-TW/2,yC,['Offerte losse','opdracht sturen'],'Verkoop','U');
+  o+=bL(gw1+TW/2,cC,t3x+TW/2,yA+TH,true);
+  // not solved
+  o+=bAV(gw2,cA+GR,cC,'Nee');
+  o+=bTask(gw2-TW/2,yC,['Escaleren &','opnieuw inplannen'],'Backoffice','M');
+  o+=bL(gw2+TW/2,cC,eeCx,cA+14,true);
+  return bSVG(W,H,o);
+}
+
+// ── SUPPORT PROCESSES ────────────────────────────────────────────────
+
+function mkHR(){
+  var yA=55,yB=195;
+  var cA=yA+TH/2,cB=yB+TH/2,H=yB+TH+60;
+  var seCx=50;
+  var t1x=seCx+14+GAP,t2x=t1x+TW+GAP,t3x=t2x+TW+GAP;
+  var gw1=t3x+TW+GAP+GR;
+  var t4x=gw1+GR+GAP,t5x=t4x+TW+GAP,t6x=t5x+TW+GAP;
+  var eeCx=t6x+TW+GAP+14,W=eeCx+50;
+  var b1x=gw1,b2x=b1x+TW+GAP;
+  var o='';
+  o+=bPool(W,H,'HR & personeelsbeheer');
+  o+=bSE(seCx,cA,'Aanvraag','ontvangen');
+  o+=bAH(seCx+14,cA,t1x,'');
+  o+=bTask(t1x,yA,['Functieprofiel','opstellen'],'HR','M');
+  o+=bAH(t1x+TW,cA,t2x,'');
+  o+=bTask(t2x,yA,['Vacature','publiceren'],'HR','U');
+  o+=bAH(t2x+TW,cA,t3x,'');
+  o+=bTask(t3x,yA,['Sollicitaties','screenen'],'HR','U');
+  o+=bAH(t3x+TW,cA,gw1-GR,'');
+  o+=bXGW(gw1,cA,'Geschikte','kandidaat?');
+  o+=bAH(gw1+GR,cA,t4x,'Ja');
+  o+=bTask(t4x,yA,['Sollicitatie-','gesprek voeren'],'HR','M');
+  o+=bAH(t4x+TW,cA,t5x,'');
+  o+=bTask(t5x,yA,['Aanbieding','doen'],'HR','M');
+  o+=bAH(t5x+TW,cA,t6x,'');
+  o+=bTask(t6x,yA,['Onboarding','uitvoeren'],'HR','U');
+  o+=bAH(t6x+TW,cA,eeCx-14,'');
+  o+=bEE(eeCx,cA,'Medewerker','gestart');
+  o+=bAV(gw1,cA+GR,cB,'Nee');
+  o+=bAH(gw1,cB,b1x,'');
+  o+=bTask(b1x,yB,['Vacature','heropenen'],'HR','U');
+  o+=bAH(b1x+TW,cB,b2x,'');
+  o+=bTask(b2x,yB,['Werving-','kanaal herzien'],'HR','M');
+  o+=bL(b2x+TW,cB,eeCx,cA+14,true);
+  return bSVG(W,H,o);
+}
+
+function mkFinancieel(){
+  var yA=55,yB=195;
+  var cA=yA+TH/2,cB=yB+TH/2,H=yB+TH+60;
+  var seCx=50;
+  var t1x=seCx+14+GAP,t2x=t1x+TW+GAP,t3x=t2x+TW+GAP,t4x=t3x+TW+GAP;
+  var gw1=t4x+TW+GAP+GR;
+  var t5x=gw1+GR+GAP,t6x=t5x+TW+GAP;
+  var eeCx=t6x+TW+GAP+14,W=eeCx+50;
+  var b1x=gw1,b2x=b1x+TW+GAP;
+  var o='';
+  o+=bPool(W,H,'Financiële administratie');
+  o+=bSE(seCx,cA,'Project','afgesloten');
+  o+=bAH(seCx+14,cA,t1x,'');
+  o+=bTask(t1x,yA,['Uren & kosten','uit Exact ophalen'],'Controller','S');
+  o+=bAH(t1x+TW,cA,t2x,'');
+  o+=bTask(t2x,yA,['Factuur','aanmaken'],'Controller','U');
+  o+=bAH(t2x+TW,cA,t3x,'');
+  o+=bTask(t3x,yA,['Factuur','versturen'],'Controller','U');
+  o+=bAH(t3x+TW,cA,t4x,'');
+  o+=bTask(t4x,yA,['Betaling','bewaken'],'Controller','S');
+  o+=bAH(t4x+TW,cA,gw1-GR,'');
+  o+=bXGW(gw1,cA,'Betaald','binnen termijn?');
+  o+=bAH(gw1+GR,cA,t5x,'Ja');
+  o+=bTask(t5x,yA,['Inboeken','in Exact'],'Controller','U');
+  o+=bAH(t5x+TW,cA,t6x,'');
+  o+=bTask(t6x,yA,['Maand-','afsluiting'],'Controller','U');
+  o+=bAH(t6x+TW,cA,eeCx-14,'');
+  o+=bEE(eeCx,cA,'Factuur','verwerkt');
+  o+=bAV(gw1,cA+GR,cB,'Nee');
+  o+=bAH(gw1,cB,b1x,'');
+  o+=bTask(b1x,yB,['Aanmaning','sturen'],'Controller','U');
+  o+=bAH(b1x+TW,cB,b2x,'');
+  o+=bTask(b2x,yB,['Escaleren naar','directie'],'Controller','M');
+  o+=bL(b2x+TW,cB,eeCx,cA+14,true);
+  return bSVG(W,H,o);
+}
+
+function mkICT(){
+  var yA=55,yB=195;
+  var cA=yA+TH/2,cB=yB+TH/2,H=yB+TH+60;
+  var seCx=50;
+  var t1x=seCx+14+GAP,t2x=t1x+TW+GAP;
+  var gw1=t2x+TW+GAP+GR;
+  var t3x=gw1+GR+GAP,t4x=t3x+TW+GAP,t5x=t4x+TW+GAP;
+  var eeCx=t5x+TW+GAP+14,W=eeCx+50;
+  var b1x=gw1,b2x=b1x+TW+GAP,b3x=b2x+TW+GAP;
+  var o='';
+  o+=bPool(W,H,'ICT & systemen');
+  o+=bSE(seCx,cA,'Melding /','wijziging');
+  o+=bAH(seCx+14,cA,t1x,'');
+  o+=bTask(t1x,yA,['Ticket','registreren'],'ICT','U');
+  o+=bAH(t1x+TW,cA,t2x,'');
+  o+=bTask(t2x,yA,['Impact','beoordelen'],'ICT','M');
+  o+=bAH(t2x+TW,cA,gw1-GR,'');
+  o+=bXGW(gw1,cA,'Kritiek?','');
+  o+=bAH(gw1+GR,cA,t3x,'Nee');
+  o+=bTask(t3x,yA,['Oplossing','plannen'],'ICT','M');
+  o+=bAH(t3x+TW,cA,t4x,'');
+  o+=bTask(t4x,yA,['Wijziging','doorvoeren'],'ICT','U');
+  o+=bAH(t4x+TW,cA,t5x,'');
+  o+=bTask(t5x,yA,['Testen &','afsluiten'],'ICT','M');
+  o+=bAH(t5x+TW,cA,eeCx-14,'');
+  o+=bEE(eeCx,cA,'Ticket','gesloten');
+  o+=bAV(gw1,cA+GR,cB,'Ja');
+  o+=bAH(gw1,cB,b1x,'');
+  o+=bTask(b1x,yB,['Escaleren naar','extern ICT'],'ICT','M');
+  o+=bAH(b1x+TW,cB,b2x,'');
+  o+=bTask(b2x,yB,['Spoed','oplossing'],'ICT','M');
+  o+=bAH(b2x+TW,cB,b3x,'');
+  o+=bTask(b3x,yB,['Testen &','afsluiten'],'ICT','M');
+  o+=bL(b3x+TW,cB,eeCx,cA+14,true);
+  return bSVG(W,H,o);
+}
+
+function mkPlanning(){
+  var yA=55,yB=195;
+  var cA=yA+TH/2,cB=yB+TH/2,H=yB+TH+60;
+  var seCx=50;
+  // parallel: planner en projectleider tegelijk
+  var t1x=seCx+14+GAP,t2x=t1x+TW+GAP;
+  var pgsCx=t2x+TW+GAP+GR;
+  var t3x=pgsCx+GR+GAP,t4x=t3x+TW+GAP;
+  var pgjCx=t4x+TW+GAP+GR;
+  var t5x=pgjCx+GR+GAP;
+  var gw1=t5x+TW+GAP+GR;
+  var t6x=gw1+GR+GAP;
+  var eeCx=t6x+TW+GAP+14,W=eeCx+50;
+  var b1x=gw1,b2x=b1x+TW+GAP;
+  var o='';
+  o+=bPool(W,H,'Planning & roosters');
+  o+=bSE(seCx,cA,'Week','start');
+  o+=bAH(seCx+14,cA,t1x,'');
+  o+=bTask(t1x,yA,['Beschikbare','capaciteit ophalen'],'Planner','S');
+  o+=bAH(t1x+TW,cA,t2x,'');
+  o+=bTask(t2x,yA,['Projectorders','prioriteren'],'Planner','M');
+  o+=bAH(t2x+TW,cA,pgsCx-GR,'');
+  o+=bPGW(pgsCx,cA);
+  o+=bAH(pgsCx+GR,cA,t3x,'');
+  o+=bTask(t3x,yA,['Monteurs','inroosteren'],'Planner','U');
+  o+=bAH(t3x+TW,cA,t4x,'');
+  o+=bTask(t4x,yA,['Rooster','publiceren'],'Planner','U');
+  o+=bAH(t4x+TW,cA,pgjCx-GR,'');
+  o+=bAV(pgsCx,cA+GR,cB,'');
+  o+=bAH(pgsCx,cB,t3x,'');
+  o+=bTask(t3x,yB,['Materiaal','reserveren'],'Magazijn','U');
+  o+=bAH(t3x+TW,cB,t4x,'');
+  o+=bTask(t4x,yB,['Transport','regelen'],'Planner','U');
+  o+=bAH(t4x+TW,cB,pgjCx,'');
+  o+=bPGW(pgjCx,cA);
+  o+=bAV(pgjCx,cB,cA+GR,'');
+  o+=bAH(pgjCx+GR,cA,t5x,'');
+  o+=bTask(t5x,yA,['Rooster','bevestigen'],'Planner','M');
+  o+=bAH(t5x+TW,cA,gw1-GR,'');
+  o+=bXGW(gw1,cA,'Capaciteit','voldoende?');
+  o+=bAH(gw1+GR,cA,t6x,'Ja');
+  o+=bTask(t6x,yA,['Week-','planning klaar'],'Planner','U');
+  o+=bAH(t6x+TW,cA,eeCx-14,'');
+  o+=bEE(eeCx,cA,'Planning','gepubliceerd');
+  o+=bAV(gw1,cA+GR,cB,'Nee');
+  o+=bTask(gw1-TW/2,yB,['Knelpunt','oplossen'],'Planner','M');
+  o+=bL(gw1+TW/2,cB,eeCx,cA+14,true);
+  return bSVG(W,H,o);
+}
+
+function mkCompliance(){
+  var yA=55,yB=195;
+  var cA=yA+TH/2,cB=yB+TH/2,H=yB+TH+60;
+  var seCx=50;
+  var t1x=seCx+14+GAP,t2x=t1x+TW+GAP,t3x=t2x+TW+GAP;
+  var gw1=t3x+TW+GAP+GR;
+  var t4x=gw1+GR+GAP,t5x=t4x+TW+GAP,t6x=t5x+TW+GAP;
+  var eeCx=t6x+TW+GAP+14,W=eeCx+50;
+  var b1x=gw1,b2x=b1x+TW+GAP;
+  var o='';
+  o+=bPool(W,H,'Veiligheid & compliance');
+  o+=bSE(seCx,cA,'Trigger /','signalering');
+  o+=bAH(seCx+14,cA,t1x,'');
+  o+=bTask(t1x,yA,['Certificaten &','termijnen checken'],'VCA-coördinator','S');
+  o+=bAH(t1x+TW,cA,t2x,'');
+  o+=bTask(t2x,yA,['F-gas registratie','bijwerken'],'Monteur','U');
+  o+=bAH(t2x+TW,cA,t3x,'');
+  o+=bTask(t3x,yA,['RI&E','beoordelen'],'VCA-coördinator','M');
+  o+=bAH(t3x+TW,cA,gw1-GR,'');
+  o+=bXGW(gw1,cA,'Actie','vereist?');
+  o+=bAH(gw1+GR,cA,t4x,'Ja');
+  o+=bTask(t4x,yA,['Corrigerende','actie plannen'],'VCA-coördinator','M');
+  o+=bAH(t4x+TW,cA,t5x,'');
+  o+=bTask(t5x,yA,['Training /','certificering\nplannen'],'HR','U');
+  o+=bAH(t5x+TW,cA,t6x,'');
+  o+=bTask(t6x,yA,['Compliance','rapporteren'],'VCA-coördinator','U');
+  o+=bAH(t6x+TW,cA,eeCx-14,'');
+  o+=bEE(eeCx,cA,'Compliance','geborgd');
+  o+=bAV(gw1,cA+GR,cB,'Nee');
+  o+=bAH(gw1,cB,b1x,'');
+  o+=bTask(b1x,yB,['Status','archiveren'],'VCA-coördinator','U');
+  o+=bAH(b1x+TW,cB,b2x,'');
+  o+=bTask(b2x,yB,['Volgende check','inplannen'],'VCA-coördinator','S');
+  o+=bL(b2x+TW,cB,eeCx,cA+14,true);
+  return bSVG(W,H,o);
+}
+
+var D={
+  strategie:mkStrategie, kwaliteit:mkKwaliteit, finance:mkFinance, duurzaamheid:mkDuurzaamheid,
+  marketing:mkMarketing, verkoop:mkVerkoop, engineering:mkEngineering,
+  inkoop:mkInkoop, installatie:mkInstallatie, service:mkService,
+  hr:mkHR, financieel:mkFinancieel, ict:mkICT, planning:mkPlanning, compliance:mkCompliance
+};
+var NAMES={
+  strategie:'Strategie & groei', kwaliteit:'Kwaliteitsbeheer', finance:'Financieel management', duurzaamheid:'Duurzaamheid & MVO',
+  marketing:'Marketing & acquisitie', verkoop:'Verkoop & offreren', engineering:'Engineering & ontwerp',
+  inkoop:'Inkoop & logistiek', installatie:'Installatie & uitvoering', service:'Service & onderhoud',
+  hr:'HR & personeelsbeheer', financieel:'Financiële administratie', ict:'ICT & systemen',
+  planning:'Planning & roosters', compliance:'Veiligheid & compliance'
+};
+
+function openBpmn(key){
+  document.getElementById('view-landscape').style.display='none';
+  document.getElementById('view-bpmn').style.display='block';
+  document.getElementById('bpmn-title').textContent=NAMES[key]||key;
+  document.getElementById('bpmn-canvas').innerHTML=D[key]?D[key]():'<p style="padding:20px">Niet gevonden.</p>';
+}
+function goBack(){
+  document.getElementById('view-bpmn').style.display='none';
+  document.getElementById('view-landscape').style.display='block';
+}
+</script>
